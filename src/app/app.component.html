@@ -1,0 +1,104 @@
+<div class="site-shell">
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Vedic Astrology by Vivek Joshi home">
+      <span class="brand-mark">✧</span>
+      <span><strong>Vedic Astrology</strong><small>by Vivek Joshi</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#home">{{ t.navHome }}</a>
+      <a href="#about">{{ t.navAbout }}</a>
+      <a href="#services">{{ t.navServices }}</a>
+      <a href="#contact">{{ t.navContact }}</a>
+    </nav>
+    <div class="language-switch" aria-label="Choose language">
+      <button [class.active]="language === 'en'" (click)="setLanguage('en')">EN</button>
+      <button [class.active]="language === 'hi'" (click)="setLanguage('hi')">हिं</button>
+      <button [class.active]="language === 'mr'" (click)="setLanguage('mr')">मरा</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">{{ t.eyebrow }}</p>
+        <h1>{{ t.heroTitle }}</h1>
+        <p class="hero-copy">{{ t.heroText }}</p>
+        <div class="hero-actions">
+          <a class="button button-gold" [href]="whatsappUrl()" target="_blank" rel="noopener">{{ t.primaryCta }} <span>↗</span></a>
+          <a class="button button-outline" href="#services">{{ t.secondaryCta }}</a>
+        </div>
+        <div class="hero-meta">
+          <div><span class="meta-icon">✧</span><span><strong>{{ t.experience }}</strong><small>{{ t.experienceNote }}</small></span></div>
+          <div><span class="meta-icon">⌖</span><span><strong>{{ t.location }}</strong><small>{{ t.locationNote }}</small></span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="sun-symbol">☼</div>
+        <div class="star star-one">✦</div><div class="star star-two">✧</div><div class="star star-three">✦</div>
+      </div>
+      <div class="hero-bottom-line"></div>
+    </section>
+
+    <section class="intro section-wrap" id="about">
+      <div class="section-kicker">{{ t.aboutEyebrow }}</div>
+      <div class="intro-grid">
+        <div><h2>{{ t.aboutTitle }}</h2></div>
+        <div class="intro-copy"><p>{{ t.aboutText }}</p><p class="gold-note">{{ t.aboutNote }}</p></div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div class="section-kicker">{{ t.servicesEyebrow }}</div>
+          <h2>{{ t.servicesTitle }}</h2>
+          <p>{{ t.servicesText }}</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card" *ngFor="let service of t.services; let i = index">
+            <span class="service-number">{{ (i + 1).toString().padStart(2, '0') }}</span>
+            <span class="service-symbol">{{ ['☼','♡','✧','❋','☾','⌘','◇','⌂','✺','ॐ'][i] }}</span>
+            <h3>{{ service[0] }}</h3>
+            <p>{{ service[1] }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-section section-wrap">
+      <div class="why-heading">
+        <div class="section-kicker">A THOUGHTFUL CONSULTATION</div>
+        <h2>{{ t.whyTitle }}</h2>
+        <p>{{ t.whyText }}</p>
+      </div>
+      <div class="why-list">
+        <article><span>01</span><div><h3>{{ t.whyOneTitle }}</h3><p>{{ t.whyOneText }}</p></div></article>
+        <article><span>02</span><div><h3>{{ t.whyTwoTitle }}</h3><p>{{ t.whyTwoText }}</p></div></article>
+        <article><span>03</span><div><h3>{{ t.whyThreeTitle }}</h3><p>{{ t.whyThreeText }}</p></div></article>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-wrap contact-grid">
+        <div>
+          <div class="section-kicker">{{ t.contactEyebrow }}</div>
+          <h2>{{ t.contactTitle }}</h2>
+          <p>{{ t.contactText }}</p>
+          <a class="button button-gold" [href]="whatsappUrl()" target="_blank" rel="noopener">{{ t.primaryCta }} <span>↗</span></a>
+        </div>
+        <div class="contact-details">
+          <article><span class="contact-icon">⌖</span><div><h3>{{ t.officeLabel }}</h3><p>{{ t.officeAddress }}</p><small>{{ t.officeNote }}</small></div></article>
+          <article><span class="contact-icon">◉</span><div><h3>{{ t.whatsappLabel }}</h3><p>+91 XXXXX XXXXX</p><small>{{ t.whatsappNote }}</small></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">✧</span><span><strong>Vedic Astrology</strong><small>by Vivek Joshi</small></span></a>
+    <p>{{ t.footerDisclaimer }}</p>
+    <small>© {{ 2026 }} {{ t.footerLine }}. All rights reserved.</small>
+  </footer>
+</div>
